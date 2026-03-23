@@ -1,0 +1,192 @@
+---
+// AntesYDespues.astro — Galería de resultados KINEC
+
+const resultados = [
+  { tratamiento: 'Drenaje linfático manual', descripcion: 'Reducción de edema y mejora circulatoria' },
+  { tratamiento: 'Ultracavitación', descripcion: 'Reducción de medidas en zona localizada' },
+  { tratamiento: 'Radiofrecuencia', descripcion: 'Mejora de firmeza y flacidez cutánea' },
+  { tratamiento: 'Vendas frías', descripcion: 'Mejora de textura y reducción de celulitis' },
+  { tratamiento: 'Presoterapia', descripcion: 'Alivio de pesadez y mejora circulatoria' },
+  { tratamiento: 'Electroestimulación', descripcion: 'Tonificación muscular progresiva' },
+];
+---
+
+<section id="resultados" aria-labelledby="resultados-title">
+  <div class="container">
+    <div class="section-header centered">
+      <span class="badge">Resultados</span>
+      <h2 id="resultados-title">Resultados reales</h2>
+      <p class="section-subtitle">
+        Cada proceso es único. Estos son algunos de los resultados de nuestros pacientes.
+      </p>
+    </div>
+
+    <div class="galeria-grid" role="list">
+      {resultados.map((r) => (
+        <article class="resultado-item" role="listitem">
+          <div class="imagenes-par">
+            <figure class="imagen-wrap antes">
+              <div
+                class="imagen-placeholder"
+                role="img"
+                aria-label={`Fotografía antes del tratamiento: ${r.tratamiento}`}
+              >
+                <span class="ph-label">Antes</span>
+                <span class="ph-sub">Imagen próximamente</span>
+              </div>
+              <figcaption>Antes</figcaption>
+            </figure>
+            <figure class="imagen-wrap despues">
+              <div
+                class="imagen-placeholder"
+                role="img"
+                aria-label={`Fotografía después del tratamiento: ${r.tratamiento}`}
+              >
+                <span class="ph-label">Después</span>
+                <span class="ph-sub">Imagen próximamente</span>
+              </div>
+              <figcaption>Después</figcaption>
+            </figure>
+          </div>
+          <div class="resultado-info">
+            <h3>{r.tratamiento}</h3>
+            <p>{r.descripcion}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="nota-legal" role="note">
+      <small>
+        Imágenes publicadas con consentimiento de pacientes.
+        Resultados individuales pueden variar.
+      </small>
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    background-color: var(--color-bg-alt);
+  }
+
+  .section-subtitle {
+    color: var(--color-text-muted);
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .resultado-item {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .resultado-item:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .imagenes-par {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .imagen-wrap {
+    margin: 0;
+  }
+
+  .imagen-placeholder {
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .imagen-wrap.antes .imagen-placeholder {
+    background-color: #EEE8E2;
+  }
+
+  .imagen-wrap.despues .imagen-placeholder {
+    background-color: var(--color-primary-light);
+  }
+
+  .ph-label {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--color-text-muted);
+  }
+
+  .ph-sub {
+    font-family: var(--font-body);
+    font-size: 0.67rem;
+    font-weight: 300;
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: 0 0.5rem;
+    line-height: 1.3;
+    opacity: 0.8;
+  }
+
+  .imagen-wrap figcaption {
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding: 0.4rem 0;
+    background: var(--color-card);
+  }
+
+  .resultado-info {
+    padding: 1rem 1.25rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .resultado-info h3 {
+    font-size: 0.92rem;
+    color: var(--color-text);
+    margin-bottom: 0.2rem;
+  }
+
+  .resultado-info p {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  .nota-legal {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-weight: 300;
+  }
+
+  @media (max-width: 1024px) {
+    .galeria-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .galeria-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

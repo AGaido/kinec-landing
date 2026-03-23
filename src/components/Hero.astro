@@ -1,0 +1,98 @@
+---
+// Hero.astro — Sección principal KINEC
+---
+
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <h1 id="hero-title">KINEC</h1>
+    <h2 class="hero-subtitle">Estética & Salud</h2>
+    <p class="hero-description">
+      Kinesiología dermatofuncional · Nueva Córdoba, Córdoba
+    </p>
+    <div class="hero-actions">
+      <a href="#agenda" class="btn btn-primary">Reservar mi turno</a>
+      <a href="#tratamientos" class="btn btn-outline">Conocer tratamientos</a>
+    </div>
+  </div>
+
+  <!-- Separador decorativo inferior -->
+  <div class="hero-divider" aria-hidden="true"></div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    background-color: var(--color-primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: calc(var(--navbar-height) + 3rem) 1.5rem 4rem;
+    position: relative;
+  }
+
+  .hero-content {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .hero h1 {
+    color: var(--color-text-on-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    color: var(--color-text-on-primary);
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-description {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+    color: var(--color-text-on-primary);
+    opacity: 0.75;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-divider {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background-color: var(--color-accent);
+    opacity: 0.6;
+    border-radius: 2px;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .hero-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+</style>

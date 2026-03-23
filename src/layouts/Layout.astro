@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'KINEC – Estética & Salud | Kinesiología Dermatofuncional en Córdoba',
+  description = 'Kinesiología dermatofuncional y estética en Nueva Córdoba. Tratamientos personalizados con base científica. Reservá tu turno online.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="kinesiología estética, kinesiología dermatofuncional, Nueva Córdoba, drenaje linfático, presoterapia, Nadia Ceballos, KINEC" />
+    <meta name="theme-color" content="#ADBEA2" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KINEC – Estética & Salud" />
+    <meta property="og:description" content="Kinesiología dermatofuncional y estética en Nueva Córdoba, Córdoba. Turnos online disponibles." />
+    <meta property="og:image" content="/images/og-kinec.jpg" />
+
+    <title>{title}</title>
+
+    <!-- Google Fonts: Cormorant Garamond + Jost -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

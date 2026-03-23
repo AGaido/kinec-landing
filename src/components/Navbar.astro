@@ -1,0 +1,254 @@
+---
+// Navbar.astro — Barra de navegación fija con scroll effect
+---
+
+<header class="navbar" id="navbar" role="banner">
+  <div class="container navbar-inner">
+
+    <!-- LOGO — reemplazar con archivo real cuando esté disponible -->
+    <!-- Pasos: 1. Recibir archivos logo de IGRA Studio
+                2. Guardar en public/images/logo-kinec-horizontal.svg
+                3. Reemplazar el div.logo-placeholder por <img src="/images/logo-kinec-horizontal.svg" alt="KINEC Estética & Salud"> -->
+    <a href="#inicio" class="logo-placeholder" aria-label="KINEC Estética & Salud — ir al inicio">
+      <div class="logo-symbol" aria-hidden="true">§</div>
+      <div class="logo-text-group">
+        <span class="logo-brand">KINEC</span>
+        <span class="logo-tagline">estética & salud</span>
+      </div>
+    </a>
+
+    <!-- Navegación desktop -->
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio" class="nav-link">Inicio</a>
+      <a href="#sobre-kinec" class="nav-link">Quiénes somos</a>
+      <a href="#tratamientos" class="nav-link">Tratamientos</a>
+      <a href="#resultados" class="nav-link">Resultados</a>
+      <a href="#agenda" class="btn btn-nav-cta">Reservar turno</a>
+    </nav>
+
+    <!-- Hamburger mobile -->
+    <button
+      class="hamburger"
+      id="hamburger"
+      aria-label="Abrir menú de navegación"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Menú mobile -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil" aria-hidden="true">
+    <a href="#inicio" class="mobile-link">Inicio</a>
+    <a href="#sobre-kinec" class="mobile-link">Quiénes somos</a>
+    <a href="#tratamientos" class="mobile-link">Tratamientos</a>
+    <a href="#resultados" class="mobile-link">Resultados</a>
+    <a href="#agenda" class="mobile-link mobile-cta">Reservar turno</a>
+  </nav>
+</header>
+
+<!-- JS mínimo: scroll effect + hamburger -->
+<script is:inline>
+  (function () {
+    var navbar = document.getElementById('navbar');
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobile-menu');
+
+    // Scroll effect
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Hamburger toggle
+    hamburger.addEventListener('click', function () {
+      var isOpen = mobileMenu.classList.toggle('is-open');
+      hamburger.classList.toggle('is-active', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    });
+
+    // Cerrar menú al hacer click en un link
+    mobileMenu.querySelectorAll('.mobile-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileMenu.classList.remove('is-open');
+        hamburger.classList.remove('is-active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      });
+    });
+  })();
+</script>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: var(--color-primary);
+    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+  }
+
+  .navbar.scrolled {
+    background-color: rgba(173, 190, 162, 0.96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--navbar-height);
+    padding: 0 1.5rem;
+  }
+
+  /* Nav links desktop */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav-link {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--color-text-on-primary);
+    opacity: 0.85;
+    transition: opacity 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    opacity: 1;
+  }
+
+  .btn-nav-cta {
+    display: inline-block;
+    padding: 0.55rem 1.4rem;
+    background: var(--color-secondary);
+    color: var(--color-primary-dark);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border-radius: var(--border-radius-pill);
+    text-decoration: none;
+    transition: opacity 0.15s, transform 0.15s, box-shadow 0.15s;
+  }
+
+  .btn-nav-cta:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Hamburger */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--color-text-on-primary);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .hamburger.is-active span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+
+  .hamburger.is-active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.is-active span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    background-color: var(--color-primary);
+    padding: 1rem 1.5rem 1.5rem;
+    border-top: 1px solid rgba(255, 253, 250, 0.15);
+  }
+
+  .mobile-menu.is-open {
+    display: flex;
+  }
+
+  .mobile-link {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--color-text-on-primary);
+    opacity: 0.85;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 253, 250, 0.1);
+    text-decoration: none;
+    transition: opacity 0.15s;
+  }
+
+  .mobile-link:last-child {
+    border-bottom: none;
+  }
+
+  .mobile-link:hover {
+    opacity: 1;
+  }
+
+  .mobile-cta {
+    margin-top: 0.5rem;
+    text-align: center;
+    background: var(--color-secondary);
+    color: var(--color-primary-dark);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-pill);
+    font-weight: 500;
+    opacity: 1;
+    border-bottom: none;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .mobile-menu.is-open {
+      display: flex;
+    }
+  }
+</style>

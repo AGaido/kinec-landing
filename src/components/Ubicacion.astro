@@ -1,0 +1,205 @@
+---
+// Ubicacion.astro — Dirección, mapa y contacto KINEC
+---
+
+<section id="ubicacion" aria-labelledby="ubicacion-title">
+  <div class="container ubicacion-grid">
+
+    <!-- Columna info -->
+    <div class="ubicacion-info">
+      <h2 id="ubicacion-title">Encontranos</h2>
+
+      <ul class="contacto-lista" aria-label="Información de contacto KINEC">
+        <li>
+          <!-- Ícono pin -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <div>
+            <strong>Dirección</strong>
+            <address>
+              <!--
+                CONFIGURAR: reemplazar con la dirección real del consultorio.
+                Pasos para el mapa: buscar "KINEC estética salud Nueva Córdoba" en
+                Google Maps → Compartir → Insertar mapa → copiar URL del src del iframe.
+              -->
+              Nueva Córdoba, Córdoba, Argentina
+            </address>
+          </div>
+        </li>
+
+        <li>
+          <!-- Ícono teléfono -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.4 2 2 0 0 1 3.58 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.07 6.07l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <div>
+            <strong>Teléfono</strong>
+            <a href="tel:+5493515919993">3515-919993</a>
+          </div>
+        </li>
+
+        <li>
+          <!-- Ícono WhatsApp -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <div>
+            <strong>WhatsApp</strong>
+            <a
+              href="https://wa.me/5493515919993"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Escribinos por WhatsApp</a>
+          </div>
+        </li>
+
+        <li>
+          <!-- Ícono Instagram -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          <div>
+            <strong>Instagram</strong>
+            <a
+              href="https://instagram.com/kinec.esteticaysalud"
+              target="_blank"
+              rel="noopener noreferrer"
+            >@kinec.esteticaysalud</a>
+          </div>
+        </li>
+
+        <li class="horarios-item">
+          <!-- Ícono reloj -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <div>
+            <strong>Horarios</strong>
+            <!-- CONFIGURAR: reemplazar con los horarios reales del consultorio -->
+            <span>Lunes a viernes · horario a confirmar</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Columna mapa -->
+    <div class="mapa-wrapper">
+      <!--
+        CONFIGURAR: reemplazar la URL del src con la URL real del embed de Google Maps.
+
+        Pasos:
+        1. Buscá "KINEC estética salud Nueva Córdoba" en Google Maps
+        2. Hacé clic en "Compartir" → "Insertar un mapa"
+        3. Copiá el valor del atributo src del iframe generado por Google
+        4. Pegalo acá reemplazando el src actual
+      -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3404.5!2d-64.1888!3d-31.4135!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDI0JzQ4LjYiUyA2NMKwMTEnMTkuNyJX!5e0!3m2!1ses!2sar!4v1700000000000"
+        width="100%"
+        height="420"
+        style="border:0; border-radius: 12px; display: block;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación KINEC Estética & Salud — Nueva Córdoba, Córdoba"
+      ></iframe>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  section {
+    background-color: var(--color-secondary);
+  }
+
+  .ubicacion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .ubicacion-info h2 {
+    color: var(--color-text);
+    margin-bottom: 2rem;
+  }
+
+  .contacto-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .contacto-lista li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .contacto-lista svg {
+    color: var(--color-primary-dark);
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .contacto-lista div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contacto-lista strong {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .contacto-lista address,
+  .contacto-lista a,
+  .contacto-lista span {
+    font-style: normal;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--color-text);
+    text-decoration: none;
+    line-height: 1.5;
+  }
+
+  .contacto-lista a {
+    color: var(--color-primary-dark);
+    transition: opacity 0.15s;
+  }
+
+  .contacto-lista a:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .mapa-wrapper {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (max-width: 900px) {
+    .ubicacion-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .mapa-wrapper {
+      order: -1;
+    }
+  }
+</style>

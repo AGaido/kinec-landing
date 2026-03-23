@@ -1,0 +1,202 @@
+---
+// SobreKinec.astro — Presentación de Nadia y la marca KINEC
+---
+
+<section id="sobre-kinec" aria-labelledby="sobre-title">
+  <div class="container sobre-grid">
+
+    <!-- Columna foto -->
+    <div class="foto-wrapper">
+      <!--
+        REEMPLAZAR: guardar la foto de Nadia en public/images/nadia-ceballos.jpg
+        y cambiar el div.foto-placeholder por:
+        <img
+          src="/images/nadia-ceballos.jpg"
+          alt="Nadia Valeria Ceballos — Kinesióloga y fisioterapeuta, fundadora de KINEC"
+          class="foto-nadia"
+          loading="eager"
+          fetchpriority="high"
+          width="480"
+          height="600"
+        />
+      -->
+      <div
+        class="foto-placeholder"
+        role="img"
+        aria-label="Foto de Nadia Valeria Ceballos — próximamente"
+      >
+        <p>Foto de Nadia</p>
+        <p class="foto-sub">Imagen próximamente</p>
+      </div>
+    </div>
+
+    <!-- Columna texto -->
+    <div class="sobre-content">
+      <span class="badge">Sobre nosotros</span>
+      <h2 id="sobre-title">Hola, soy Nadia</h2>
+
+      <p class="sobre-lead">
+        Soy Nadia Valeria Ceballos, kinesióloga y fisioterapeuta egresada de la
+        Universidad Nacional de Córdoba, especializada en kinesiología
+        dermatofuncional y estética.
+      </p>
+
+      <p>
+        Fundé KINEC con la convicción de que el cuidado del cuerpo va mucho más
+        allá de lo estético. Cada tratamiento que ofrezco está respaldado por
+        formación académica continua y un criterio clínico que pone primero tu
+        salud y bienestar.
+      </p>
+
+      <p>
+        En KINEC encontrás un espacio de confianza: escucho tu historia, evalúo
+        tu caso de forma individual y diseño un plan que respeta los tiempos
+        reales de tu cuerpo. Mi compromiso es acompañarte con honestidad y
+        resultados concretos.
+      </p>
+
+      <ul class="credenciales" aria-label="Formación y credenciales">
+        <li>
+          <span class="cred-dot" aria-hidden="true"></span>
+          Kinesióloga — Universidad Nacional de Córdoba (UNC)
+        </li>
+        <li>
+          <span class="cred-dot" aria-hidden="true"></span>
+          Fisioterapeuta — Universidad Nacional de Córdoba (UNC)
+        </li>
+        <li>
+          <span class="cred-dot" aria-hidden="true"></span>
+          Especialización en Kinesiología Dermatofuncional
+        </li>
+        <li>
+          <span class="cred-dot" aria-hidden="true"></span>
+          Formación continua en Estética Corporal y Facial
+        </li>
+        <li>
+          <span class="cred-dot" aria-hidden="true"></span>
+          Matrícula profesional — Colegio de Kinesiólogos de Córdoba
+        </li>
+      </ul>
+
+      <a href="#agenda" class="btn btn-green">Reservar mi turno</a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  section {
+    background-color: var(--color-secondary);
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  /* Foto */
+  .foto-wrapper {
+    display: flex;
+    justify-content: center;
+  }
+
+  .foto-placeholder {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 4 / 5;
+    background-color: var(--color-bg-alt);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    color: var(--color-text-muted);
+  }
+
+  .foto-placeholder p {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .foto-sub {
+    font-family: var(--font-body) !important;
+    font-size: 0.78rem !important;
+    font-weight: 300 !important;
+    font-style: normal !important;
+    opacity: 0.7;
+  }
+
+  .foto-nadia {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--border-radius-lg);
+    border: 1.5px solid var(--color-border);
+  }
+
+  /* Texto */
+  .sobre-content h2 {
+    color: var(--color-text);
+    margin-bottom: 1.5rem;
+  }
+
+  .sobre-lead {
+    font-weight: 400;
+    color: var(--color-text);
+    margin-bottom: 1rem;
+    font-size: 1.02rem;
+  }
+
+  .sobre-content p + p {
+    margin-top: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .credenciales {
+    margin: 2rem 0 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .credenciales li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--color-text);
+  }
+
+  .cred-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 900px) {
+    .sobre-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .foto-wrapper {
+      order: -1;
+    }
+
+    .foto-placeholder,
+    .foto-nadia {
+      max-width: 260px;
+    }
+  }
+</style>

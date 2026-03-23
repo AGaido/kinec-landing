@@ -1,0 +1,132 @@
+---
+// Valores.astro — Misión y valores de KINEC
+---
+
+<section id="valores" aria-labelledby="valores-title">
+  <div class="container">
+    <div class="section-header centered">
+      <h2 id="valores-title">Nuestra filosofía</h2>
+    </div>
+
+    <div class="valores-grid">
+
+      <article class="valor-card">
+        <div class="valor-icon" aria-hidden="true">
+          <!-- Ícono: diploma / estrella académica -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <h3>Profesionalismo</h3>
+        <p>
+          Cada tratamiento se sustenta en la formación académica, la
+          actualización constante y el criterio clínico. El conocimiento
+          científico es la base para prácticas seguras, responsables y
+          de calidad.
+        </p>
+      </article>
+
+      <article class="valor-card">
+        <div class="valor-icon" aria-hidden="true">
+          <!-- Ícono: persona / silueta humana -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="7" r="4"/>
+            <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>
+          </svg>
+        </div>
+        <h3>Atención personalizada</h3>
+        <p>
+          Cada cuerpo y cada proceso son únicos. Se valora la evaluación
+          individual, el seguimiento continuo y la adaptación de los
+          tratamientos a las necesidades reales de cada persona.
+        </p>
+      </article>
+
+      <article class="valor-card">
+        <div class="valor-icon" aria-hidden="true">
+          <!-- Ícono: hojas / corazón natural -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        <h3>Acompañamiento consciente</h3>
+        <p>
+          El cuidado va más allá de lo estético. Se prioriza una mirada
+          humana, empática y respetuosa, acompañando cada proceso con
+          escucha, compromiso y respeto por los tiempos del cuerpo.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    background-color: var(--color-bg-alt);
+  }
+
+  .section-header h2 {
+    color: var(--color-text);
+  }
+
+  .valores-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .valor-card {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    padding: 2.5rem 2rem;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.25s ease, transform 0.2s ease;
+  }
+
+  .valor-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+  }
+
+  .valor-icon {
+    width: 52px;
+    height: 52px;
+    background-color: var(--color-primary-light);
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .valor-card h3 {
+    color: var(--color-text);
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+  }
+
+  .valor-card p {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 900px) {
+    .valores-grid {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 900px) {
+    .valores-grid {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 100%;
+    }
+  }
+</style>
